@@ -2,6 +2,9 @@
 
 ## 💻 [주요 기능](https://github.com/b1-sycls/sycls/wiki/%F0%9F%92%BB-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5)
 - [1. 카카오 소셜 로그인](https://github.com/b1-sycls/sycls/wiki/%EC%B9%B4%EC%B9%B4%EC%98%A4-%EC%86%8C%EC%85%9C-%EB%A1%9C%EA%B7%B8%EC%9D%B8)
+- [2. 관리자 좌석 등급 관리 기능](https://github.com/b1-sycls/sycls/wiki/%EA%B4%80%EB%A6%AC%EC%9E%90-%EC%A2%8C%EC%84%9D-%EB%93%B1%EA%B8%89-%EA%B4%80%EB%A6%AC-%EA%B8%B0%EB%8A%A5)
+- [3. 관리자 공연 관리 기능](https://github.com/b1-sycls/sycls/wiki/%EA%B4%80%EB%A6%AC%EC%9E%90-%EA%B3%B5%EC%97%B0-%EA%B4%80%EB%A6%AC-%EA%B8%B0%EB%8A%A5)
+- [4. 좌석 예매](https://github.com/b1-sycls/sycls/wiki/%EC%A2%8C%EC%84%9D-%EC%98%88%EB%A7%A4)
 ## 🍀 [주요 기술](https://github.com/b1-sycls/sycls/wiki/%F0%9F%8D%80-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EC%88%A0)
 
 ## 🗣️ [기술적 의사결정](https://github.com/b1-sycls/sycls/wiki/%F0%9F%97%A3%EF%B8%8F-%EA%B8%B0%EC%88%A0%EC%A0%81-%EC%9D%98%EC%82%AC%EA%B2%B0%EC%A0%95)
