@@ -1,6 +1,8 @@
 ## 🏠 Home
 ## 🏗 아키텍쳐
 - [🏗 아키텍처](https://github.com/b1-sycls/sycls/wiki/🏗-아키텍처)
+## 📜 API 명세서
+- [📜 API 명세서](https://github.com/b1-sycls/sycls/wiki/📜 API 명세서)
 ## 💻 주요 기능
 - [1. 카카오 소셜 로그인](https://github.com/b1-sycls/sycls/wiki/%EC%B9%B4%EC%B9%B4%EC%98%A4-%EC%86%8C%EC%85%9C-%EB%A1%9C%EA%B7%B8%EC%9D%B8)
 - [2. 관리자 좌석 등급 관리 기능](https://github.com/b1-sycls/sycls/wiki/%EA%B4%80%EB%A6%AC%EC%9E%90-%EC%A2%8C%EC%84%9D-%EB%93%B1%EA%B8%89-%EA%B4%80%EB%A6%AC-%EA%B8%B0%EB%8A%A5)
