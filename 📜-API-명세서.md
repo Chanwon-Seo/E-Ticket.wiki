@@ -1,5 +1,5 @@
 | HTTP Method | Description           | Endpoint                                             | Role         | Notes                      | Authentication Required       |
-|-------------|-----------------------|------------------------------------------------------|--------------|----------------------------|--------------------------------|
+|-|-|-|-|-|-|
 | POST        | 회원가입              | /v1/users/signup                                     | Public       |                            |                                |
 | GET         | 이메일 중복 체크       | /v1/email/check?email={email}                        | Public       |                            |                                |
 | GET         | 닉네임 중복 체크       | /v1/nickname/check?nickname={nickname}               | Public       |                            |                                |
