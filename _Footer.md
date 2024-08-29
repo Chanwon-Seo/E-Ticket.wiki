@@ -1,1 +1,1 @@
-Credit to @b1-sycls/sycls : [@Chanwon-Seo](https://github.com/Chanwon-Seo), [@CKM123423](https://github.com/CKM123423), [@momoysm](https://github.com/momoysm, [@Leejinuk123](https://github.com/Leejinuk123)
+Credit to @b1-sycls/sycls : [@Chanwon-Seo](https://github.com/Chanwon-Seo), [@CKM123423](https://github.com/CKM123423), [@momoysm](https://github.com/momoysm), [@Leejinuk123](https://github.com/Leejinuk123)
