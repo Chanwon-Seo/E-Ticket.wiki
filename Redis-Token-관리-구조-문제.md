@@ -1,34 +1,26 @@
 ### 정의  
-회원가입 과정에서 이메일 인증 코드 전송 시 Redis 연결 문제가 발생하였습니다.
+Token Redis Entity의 구조를 Token:Email, Ttl 로 설정하여 Access, Refresh를 각각 분리하여 Redis에 저장하는 구조를 가져서, 해당 유저에 대한 토큰의 값이 2개로 저장이 되는 문제가 발생하였습니다.
 
 ### 원인 추론  
-AWS EC2(t2.micro)와 ElastiCache(t3.medium) 간의 성능 차이로 인해 Redis 연결 문제 발생 가능성이 제기되었습니다.
+한 유저에 대한 Access, Refresh 두 토큰을 따로 관리를 하려다 보니, 자연스럽게 저장되는 데이터가 2배가 되버렸습니다.
 
 ### 조사 및 방법 결정  
-해결 방법을 찾기 위해 Spring Boot의 GitHub Issue를 조사하였으며, 다양한 접근 방법을 시도했습니다.
+Access, Refresh 토큰을 관리하는 방법과 장단점에 대해 찾아보았습니다.
 
 ### 조사 및 방법 구현  
-1. **RedisConnectionFactory 로그 출력:**  
-   @Bean으로 등록된 RedisConnectionFactory에서 Host와 Port 정보를 로그로 출력하여 정상적으로 주입되는지 확인했습니다.
+1. **AccessToken:RefreshToken, Email, Ttl 구조**  
+   Entity의 구조를 AccessToken:RefreshToken, Email, Ttl 구조로 변경하였습니다.
    
-2. **연결 시간 지연:**  
-   Thread.sleep(500)을 사용하여 연결 시간을 지연시켰습니다.
+2. **AccessToken:RefreshToken, Ttl 구조**  
+   Entity의 구조를 AccessToken:RefreshToken, Ttl 구조로 변경하였습니다.
    
-3. **명령 대기 시간 설정:**  
-   LettuceClientConfiguration.commandTimeout(2)을 추가하여 Redis 서버 명령의 최대 대기 시간을 설정했습니다.
-   
-4. **지연 초기화:**  
-   @Lazy 어노테이션을 추가하여 지연 초기화를 시도했습니다.
-   
-5. **EC2와 ElastiCache 성능 조정:**  
-   EC2와 ElastiCache의 성능을 비슷하게 조정했습니다.
+3. **RefreshToken:AccessToken, Ttl 구조**  
+   Entity의 구조를 RefreshToken:AccessToken, Ttl 구조로 변경하였습니다.
 
 ### 결과 관찰  
-- **1안:** 로그 추가 후 요청이 성공했으나, 로그를 제거하면 요청이 실패했습니다. 이를 통해 로그 출력이 커넥션 성공과 관련이 있을 것으로 추정했습니다.
-- **2안:** Thread.sleep(500)을 추가하여 요청이 성공했습니다.
-- **3안:** Redis 명령의 최대 대기 시간을 설정한 후 요청이 성공했습니다.
-- **4안:** @Lazy 어노테이션을 추가하여 3안과 동일한 상황에서 요청이 성공했습니다.
-- **5안:** EC2와 ElastiCache의 성능을 비슷하게 조정한 후 추가적인 조치 없이도 요청이 성공했습니다. 이를 통해 성능 차이로 인한 연결 이슈임을 확인했습니다.
+- **1안:** Entity가 유저의 Email까지 갖게 되는데, 토큰 자체에 유저에 대한 데이터가 포함되어 있어서 사실상 불필요한 데이터가 되어버렸습니다.
+- **2안:** 유저가 로컬에서 갖고 있는 AccessToken과 RefreshToken 중 만료 기간이 짧은 AccessToken의 재 요청을 위해 RefreshToken을 서버로 전송하나, RefreshToken을 찾기 위해 Key 값으로 AccessToken이 필요해지는 구조가 됨. 만료 기간이 다 되어버린 Token이 Key로 존재하지 않는 문제가 발생합니다.
+- **3안:** RefreshToken을 전달 받아 이를 Key값으로 활용해 Access와 Refresh 모두 정상적으로 가져올 수 있게 되었습니다.
 
 ### 결론  
-EC2와 ElastiCache 간의 성능 차이로 인해 발생한 Connection 이슈가 문제의 원인임을 확인했습니다. 다양한 방법을 통해 문제를 해결할 수 있었으며, 최종적으로 성능 환경을 맞춤으로써 문제를 근본적으로 해결했습니다.
+3안을 채택하여 저장 값에 불필요한 데이터를 넣지 않고 기존에 발생했던 저장되는 데이터의 양도 줄일 수 있었습니다.
